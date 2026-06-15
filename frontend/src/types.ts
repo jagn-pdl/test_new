@@ -17,13 +17,13 @@ export interface Message {
 
 export type ModelId =
   | 'llama-3.3-70b-versatile'
-  | 'mixtral-8x7b-32768'
-  | 'gemma2-9b-it';
+  | 'llama-3.1-8b-instant'
+  | 'openai/gpt-oss-120b';
 
 export const MODEL_OPTIONS: { id: ModelId; label: string }[] = [
   { id: 'llama-3.3-70b-versatile', label: 'Llama 3.3 70B' },
-  { id: 'mixtral-8x7b-32768', label: 'Mixtral 8x7B' },
-  { id: 'gemma2-9b-it', label: 'Gemma 2 9B' },
+  { id: 'llama-3.1-8b-instant', label: 'Llama 3.1 8B' },
+  { id: 'openai/gpt-oss-120b', label: 'GPT-OSS 120B' },
 ];
 
 export interface StreamChunk {

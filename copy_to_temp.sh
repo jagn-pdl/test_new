@@ -1,15 +1,9 @@
-mkdir -p ./temp
-
-cp frontend/src/hooks/useChat.ts ./temp/useChat.ts \
-  || { echo "ERROR: missing frontend/src/hooks/useChat.ts" >&2; exit 1; }
-
-cp frontend/src/api.ts ./temp/api.ts \
-  || { echo "ERROR: missing frontend/src/api.ts" >&2; exit 1; }
-
-cp backend/src/routes/chat.ts ./temp/chat.ts \
-  || { echo "ERROR: missing backend/src/routes/chat.ts" >&2; exit 1; }
-
-cp backend/src/index.ts ./temp/index.ts \
-  || { echo "ERROR: missing backend/src/index.ts" >&2; exit 1; }
-
-echo "Done. Upload everything in ./temp/"
+mkdir -p temp
+if [ ! -f frontend/tailwind.config.js ]; then echo "Missing frontend/tailwind.config.js" >&2; exit 1; fi
+cp frontend/tailwind.config.js temp/
+if [ ! -f frontend/src/index.css ]; then echo "Missing frontend/src/index.css" >&2; exit 1; fi
+cp frontend/src/index.css temp/
+if [ ! -f frontend/src/App.tsx ]; then echo "Missing frontend/src/App.tsx" >&2; exit 1; fi
+cp frontend/src/App.tsx temp/
+if [ ! -f frontend/src/components/Sidebar.tsx ]; then echo "Missing frontend/src/components/Sidebar.tsx" >&2; exit 1; fi
+cp frontend/src/components/Sidebar.tsx temp/

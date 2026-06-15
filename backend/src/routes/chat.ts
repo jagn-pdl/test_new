@@ -10,8 +10,8 @@ const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 const VALID_MODELS: readonly ModelId[] = [
   'llama-3.3-70b-versatile',
-  'mixtral-8x7b-32768',
-  'gemma2-9b-it',
+  'llama-3.1-8b-instant',
+  'openai/gpt-oss-120b',
 ];
 
 // POST /api/chat/stream
@@ -69,9 +69,11 @@ router.post('/stream', async (req, res) => {
   const abortController = new AbortController();
 
   // 8. Client disconnect: abort Groq stream; suppress further writes
-  req.on('close', () => {
-    closed = true;
-    abortController.abort();
+  res.on('close', () => {
+    if (!res.writableEnded) {
+      closed = true;
+      abortController.abort();
+    }
   });
 
   try {
