@@ -1,0 +1,26 @@
+# .gitignore
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment files
+.env
+backend/.env
+
+# SQLite database files
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
